@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Bookworld</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bookworld</h1>
+        <p>Stories worth getting lost in.</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="all-books.html">All Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="cart.html">My Cart 🛒</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+
+    <section class="cart">
+        <h2>Checkout</h2>
+
+        <h3>Order Summary</h3>
+        <div id="cart-items"></div>
+
+        <h3>Total Amount: ₹<span id="cart-total">0</span></h3>
+
+        <h3>Delivery Information</h3>
+
+<form id="checkout-form" onsubmit="placeOrder(event)">
+
+    <label>Full Name</label>
+    <input type="text" id="customer-name" placeholder="Enter your name" required>
+
+    <br><br>
+
+    <label>Email Address</label>
+    <input type="email" id="customer-email" placeholder="Enter your email" required>
+
+    <br><br>
+
+    <label>Phone Number</label>
+    <input type="tel" id="customer-phone" placeholder="Enter your phone number" required>
+
+    <br><br>
+
+    <label>Delivery Address</label>
+    <textarea id="customer-address" placeholder="Enter your full address" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Place Order</button>
+
+</form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

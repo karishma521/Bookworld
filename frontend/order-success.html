@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | Bookworld</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bookworld</h1>
+        <p>Stories worth getting lost in.</p>
+    </header>
+
+    <section class="cart">
+        <h1>🎉 Thank You!</h1>
+
+        <h2>Your Order Has Been Placed Successfully!</h2>
+
+        <h3>Thank you, <span id="customer-name"></span>!</h3>
+
+        <p>Your order total is:</p>
+
+        <h2>₹<span id="order-total"></span></h2>
+
+        <p>Happy Reading! 📚</p>
+
+        <button onclick="window.location.href='all-books.html'">
+            Continue Shopping
+        </button>
+    </section>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.getElementById("customer-name").textContent =
+            localStorage.getItem("customerName");
+
+        document.getElementById("order-total").textContent =
+            localStorage.getItem("orderTotal");
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookworld | Online Bookstore</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Bookworld</h1>
+        <p>Stories worth getting lost in.</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="all-books.html">All Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="cart.html">My Cart 🛒 (<span id="cart-count">0</span>)</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Find Your Next Favourite Book</h2>
+        <p>Explore stories, discover authors and fall in love with reading.</p>
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search books or authors..."
+        >
+
+        <button onclick="searchBooks()">Search</button>
+    </section>
+
+    <section class="books">
+        <h2>Popular Novels</h2>
+
+        <div class="book-container">
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9788129135728-L.jpg",
+                <h3>Half Girlfriend</h3>
+                <p>Chetan Bhagat</p>
+                <h4>₹199</h4>
+
+                <button onclick=" window.location.href='book-details.html?book=Half%20Girlfriend'">
+                    View Details">
+                </button>
+                <button onclick="addToCart('Half Girlfriend', 199)">
+                    Add to Cart 
+                </button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9788172234980-L.jpg"
+                <h3>The Alchemist</h3>
+                <p>Paulo Coelho</p>
+                <h4>₹249</h4>
+                <button onclick="window.location.href='book-details.html?book=The%20Alchemist'">
+                   View Details
+                </button>
+                <button onclick="addToCart('The Alchemist', 249)">
+                    Add to cart
+                </button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg",
+                <h3>It Ends with Us</h3>
+                <p>Colleen Hoover</p>
+                <h4>₹299</h4>
+                <button onclick="window.location.href='book-details.html?book=It%20Ends%20with%20Us'">
+                  View Details
+                </button>
+                <button onclick="addToCart('It Ends with Us', 299)">
+                    Add to cart
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
