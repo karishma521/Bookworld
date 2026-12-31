@@ -126,7 +126,6 @@ function placeOrder(event) {
     window.location.href = "order-success.html";
 }
 
-
 function filterBooks() {
     let searchValue = document.getElementById("search-input").value.toLowerCase().trim();
 
@@ -152,8 +151,6 @@ function filterBooks() {
     }
 }
 
-
-
 displayCart();
 
 let searchParams = new URLSearchParams(window.location.search);
@@ -164,8 +161,50 @@ if (searchQuery && document.getElementById("search-input")) {
     filterBooks();
 }
 
-
 const bookDetails = {
+
+    "The Girl in Room 105": {
+        author: "Chetan Bhagat",
+        price: 199,
+        image: "https://covers.openlibrary.org/b/isbn/9781542040464-L.jpg",
+        description: "A mystery thriller about a young man investigating the disappearance of his former girlfriend."
+    },
+
+    "The Silent Patient": {
+        author: "Alex Michaelides",
+        price: 299,
+        image: "https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg",
+        description: "A psychological thriller about a woman who suddenly stops speaking after a shocking incident."
+    },
+
+    "Atomic Habits": {
+        author: "James Clear",
+        price: 399,
+        image: "https://covers.openlibrary.org/b/isbn/9781847941831-L.jpg",
+        description: "A practical guide to building good habits and breaking bad ones."
+    },
+
+    "The Fault in Our Stars": {
+        author: "John Green",
+        price: 249,
+        image: "https://covers.openlibrary.org/b/isbn/9780141355078-L.jpg",
+        description: "An emotional love story about two teenagers who meet at a cancer support group."
+    },
+
+    "The Da Vinci Code": {
+        author: "Dan Brown",
+        price: 299,
+        image: "https://covers.openlibrary.org/b/isbn/9780307474278-L.jpg",
+        description: "A gripping mystery involving hidden clues, ancient secrets and a thrilling investigation."
+    },
+
+    "Ikigai": {
+        author: "Héctor García",
+        price: 249,
+        image: "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg",
+        description: "A book exploring the Japanese concept of finding purpose and meaning in everyday life."
+    },
+
     "Half Girlfriend": {
         author: "Chetan Bhagat",
         price: 199,
@@ -176,7 +215,7 @@ const bookDetails = {
     "The Alchemist": {
         author: "Paulo Coelho",
         price: 249,
-        image:  "https://covers.openlibrary.org/b/isbn/9788172234980-L.jpg",
+        image: "https://covers.openlibrary.org/b/isbn/9788172234980-L.jpg",
         description: "An inspiring journey of a shepherd named Santiago who follows his dreams and discovers his personal legend."
     },
 
@@ -204,22 +243,21 @@ function showBookDetails() {
         return;
     }
 
-    
-detailsContainer.innerHTML = `
-    <img src="${book.image}" alt="${bookName}">
+    detailsContainer.innerHTML = `
+        <img src="${book.image}" alt="${bookName}">
 
-    <div class="book-info">
-        <h2>${bookName}</h2>
-        <h3>Author: ${book.author}</h3>
-        <h2>Price: ₹${book.price}</h2>
-        <p>${book.description}</p>
+        <div class="book-info">
+            <h2>${bookName}</h2>
+            <h3>Author: ${book.author}</h3>
+            <h2>Price: ₹${book.price}</h2>
+            <p>${book.description}</p>
 
-        <button onclick="addToCart('${bookName}', ${book.price})">
-            Add to Cart
-        </button>
-    </div>
-`;
-
+            <button onclick="addToCart('${bookName}', ${book.price})">
+                Add to Cart
+            </button>
+        </div>
+    `;
 }
 
 showBookDetails();
+
