@@ -23,9 +23,7 @@
 
     <section class="hero">
         <h2>Explore All Books</h2>
-
         <input type="text" id="search-input" placeholder="Search books or authors...">
-
         <button onclick="filterBooks()">Search</button>
     </section>
 
@@ -33,26 +31,83 @@
         <div class="book-container" id="book-container">
 
             <div class="book-card">
-                <img src= "https://covers.openlibrary.org/b/isbn/9788129135728-L.jpg",
+                <img src="https://covers.openlibrary.org/b/isbn/9781542040464-L.jpg" alt="The Girl in Room 105">
+                <h3>The Girl in Room 105</h3>
+                <p>Chetan Bhagat</p>
+                <p>Price: ₹199</p>
+                <button onclick="window.location.href='book-details.html?book=The%20Girl%20in%20Room%20105'">View Details</button>
+                <button onclick="addToCart('The Girl in Room 105', 199)">Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg" alt="The Silent Patient">
+                <h3>The Silent Patient</h3>
+                <p>Alex Michaelides</p>
+                <p>Price: ₹299</p>
+                <button onclick="window.location.href='book-details.html?book=The%20Silent%20Patient'">View Details</button>
+                <button onclick="addToCart('The Silent Patient', 299)">Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9781847941831-L.jpg" alt="Atomic Habits">
+                <h3>Atomic Habits</h3>
+                <p>James Clear</p>
+                <p>Price: ₹399</p>
+                <button onclick="window.location.href='book-details.html?book=Atomic%20Habits'">View Details</button>
+                <button onclick="addToCart('Atomic Habits', 399)">Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9780141355078-L.jpg" alt="The Fault in Our Stars">
+                <h3>The Fault in Our Stars</h3>
+                <p>John Green</p>
+                <p>Price: ₹249</p>
+                <button onclick="window.location.href='book-details.html?book=The%20Fault%20in%20Our%20Stars'">View Details</button>
+                <button onclick="addToCart('The Fault in Our Stars', 249)">Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9780307474278-L.jpg" alt="The Da Vinci Code">
+                <h3>The Da Vinci Code</h3>
+                <p>Dan Brown</p>
+                <p>Price: ₹299</p>
+                <button onclick="window.location.href='book-details.html?book=The%20Da%20Vinci%20Code'">View Details</button>
+                <button onclick="addToCart('The Da Vinci Code', 299)">Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg" alt="Ikigai">
+                <h3>Ikigai</h3>
+                <p>Héctor García</p>
+                <p>Price: ₹249</p>
+                <button onclick="window.location.href='book-details.html?book=Ikigai'">View Details</button>
+                <button onclick="addToCart('Ikigai', 249)">Add to Cart</button>
+            </div>
+
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/9788129135728-L.jpg" alt="Half Girlfriend">
                 <h3>Half Girlfriend</h3>
                 <p>Chetan Bhagat</p>
-                <h4>₹199</h4>
+                <p>Price: ₹199</p>
+                <button onclick="window.location.href='book-details.html?book=Half%20Girlfriend'">View Details</button>
                 <button onclick="addToCart('Half Girlfriend', 199)">Add to Cart</button>
             </div>
 
             <div class="book-card">
-                <img src="https://covers.openlibrary.org/b/isbn/9788172234980-L.jpg",
+                <img src="https://covers.openlibrary.org/b/isbn/9788172234980-L.jpg" alt="The Alchemist">
                 <h3>The Alchemist</h3>
                 <p>Paulo Coelho</p>
-                <h4>₹249</h4>
+                <p>Price: ₹249</p>
+                <button onclick="window.location.href='book-details.html?book=The%20Alchemist'">View Details</button>
                 <button onclick="addToCart('The Alchemist', 249)">Add to Cart</button>
             </div>
 
             <div class="book-card">
-                <img src= "https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg",
+                <img src="https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg" alt="It Ends with Us">
                 <h3>It Ends with Us</h3>
                 <p>Colleen Hoover</p>
-                <h4>₹299</h4>
+                <p>Price: ₹299</p>
+                <button onclick="window.location.href='book-details.html?book=It%20Ends%20with%20Us'">View Details</button>
                 <button onclick="addToCart('It Ends with Us', 299)">Add to Cart</button>
             </div>
 
