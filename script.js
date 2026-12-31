@@ -1,0 +1,225 @@
+
+let cart = JSON.parse(localStorage.getItem("bookworldCart")) || [];
+
+function addToCart(bookName, price) {
+    let existingBook = cart.find(book => book.name === bookName);
+
+    if (existingBook) {
+        existingBook.quantity++;
+    } else {
+        cart.push({
+            name: bookName,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+}
+
+function displayCart() {
+    let cartItems = document.getElementById("cart-items");
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(book => {
+        total += book.price * book.quantity;
+        count += book.quantity;
+    });
+
+    let cartCountElement = document.getElementById("cart-count");
+
+    if (cartCountElement) {
+        cartCountElement.textContent = count;
+    }
+
+    let cartTotalElement = document.getElementById("cart-total");
+
+    if (cartTotalElement) {
+        cartTotalElement.textContent = total;
+    }
+
+    if (!cartItems) {
+        localStorage.setItem("bookworldCart", JSON.stringify(cart));
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((book, index) => {
+        let bookTotal = book.price * book.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <h3>${book.name}</h3>
+                <p>Price: ₹${book.price}</p>
+                <button onclick="changeQuantity(${index}, -1)">−</button>
+                <span>${book.quantity}</span>
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <p>Subtotal: ₹${bookTotal}</p>
+                <button onclick="removeBook(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    localStorage.setItem("bookworldCart", JSON.stringify(cart));
+}
+
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    displayCart();
+}
+
+function removeBook(index) {
+    cart.splice(index, 1);
+    displayCart();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    window.location.href = "checkout.html";
+}
+
+function searchBooks() {
+    let searchValue = document.getElementById("search-input").value.trim();
+
+    if (searchValue === "") {
+        alert("Please enter a book title or author name.");
+        return;
+    }
+
+    window.location.href = "all-books.html?search=" + encodeURIComponent(searchValue);
+}
+
+function placeOrder(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let name = document.getElementById("customer-name").value;
+    let email = document.getElementById("customer-email").value;
+
+    let total = cart.reduce((sum, book) => {
+        return sum + book.price * book.quantity;
+    }, 0);
+
+    localStorage.setItem("customerName", name);
+    localStorage.setItem("customerEmail", email);
+    localStorage.setItem("orderTotal", total);
+
+    cart = [];
+    displayCart();
+
+    window.location.href = "order-success.html";
+}
+
+
+function filterBooks() {
+    let searchValue = document.getElementById("search-input").value.toLowerCase().trim();
+
+    let books = document.querySelectorAll(".book-card");
+    let noResults = document.getElementById("no-results");
+
+    let found = false;
+
+    books.forEach(book => {
+        let title = book.querySelector("h3").textContent.toLowerCase();
+        let author = book.querySelector("p").textContent.toLowerCase();
+
+        if (title.includes(searchValue) || author.includes(searchValue)) {
+            book.style.display = "block";
+            found = true;
+        } else {
+            book.style.display = "none";
+        }
+    });
+
+    if (noResults) {
+        noResults.style.display = found ? "none" : "block";
+    }
+}
+
+
+
+displayCart();
+
+let searchParams = new URLSearchParams(window.location.search);
+let searchQuery = searchParams.get("search");
+
+if (searchQuery && document.getElementById("search-input")) {
+    document.getElementById("search-input").value = searchQuery;
+    filterBooks();
+}
+
+
+const bookDetails = {
+    "Half Girlfriend": {
+        author: "Chetan Bhagat",
+        price: 199,
+        image: "https://covers.openlibrary.org/b/isbn/9788129135728-L.jpg",
+        description: "A romantic story about Madhav and Riya, exploring love, friendship and relationships."
+    },
+
+    "The Alchemist": {
+        author: "Paulo Coelho",
+        price: 249,
+        image:  "https://covers.openlibrary.org/b/isbn/9788172234980-L.jpg",
+        description: "An inspiring journey of a shepherd named Santiago who follows his dreams and discovers his personal legend."
+    },
+
+    "It Ends with Us": {
+        author: "Colleen Hoover",
+        price: 299,
+        image: "https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg",
+        description: "A contemporary romance exploring love, difficult choices and the courage to break harmful patterns."
+    }
+};
+
+function showBookDetails() {
+    let params = new URLSearchParams(window.location.search);
+    let bookName = params.get("book");
+
+    let book = bookDetails[bookName];
+    let detailsContainer = document.getElementById("book-details");
+
+    if (!detailsContainer) {
+        return;
+    }
+
+    if (!book) {
+        detailsContainer.innerHTML = "<h2>Book not found!</h2>";
+        return;
+    }
+
+    
+detailsContainer.innerHTML = `
+    <img src="${book.image}" alt="${bookName}">
+
+    <div class="book-info">
+        <h2>${bookName}</h2>
+        <h3>Author: ${book.author}</h3>
+        <h2>Price: ₹${book.price}</h2>
+        <p>${book.description}</p>
+
+        <button onclick="addToCart('${bookName}', ${book.price})">
+            Add to Cart
+        </button>
+    </div>
+`;
+
+}
+
+showBookDetails();
