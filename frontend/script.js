@@ -14,9 +14,10 @@ function addToCart(bookName, price) {
         });
     }
 
+    localStorage.setItem("bookworldCart", JSON.stringify(cart));
     displayCart();
+    alert("Book added to cart!");
 }
-
 function displayCart() {
     let cartItems = document.getElementById("cart-items");
 
@@ -260,4 +261,77 @@ function showBookDetails() {
 }
 
 showBookDetails();
+
+
+let wishlist = JSON.parse(localStorage.getItem("bookworldWishlist")) || [];
+
+function addToWishlist(bookName) {
+    let book = bookDetails[bookName];
+
+    if (!book) {
+        alert("Book not found!");
+        return;
+    }
+
+    let existingBook = wishlist.find(item => item.name === bookName);
+
+    if (existingBook) {
+        alert("This book is already in your wishlist!");
+        return;
+    }
+
+    wishlist.push({
+        name: bookName,
+        author: book.author,
+        price: book.price,
+        image: book.image
+    });
+
+    localStorage.setItem("bookworldWishlist", JSON.stringify(wishlist));
+
+    alert("Book added to your wishlist!");
+}
+
+function displayWishlist() {
+    let container = document.getElementById("wishlist-container");
+    let emptyMessage = document.getElementById("empty-wishlist");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (wishlist.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    wishlist.forEach(book => {
+        container.innerHTML += `
+            <div class="book-card">
+                <img src="${book.image}" alt="${book.name}">
+                <h3>${book.name}</h3>
+                <p>${book.author}</p>
+                <p>₹${book.price}</p>
+                <button onclick="addToCart('${book.name}', ${book.price})">
+                    Add to Cart
+                </button>
+                <button onclick="removeFromWishlist('${book.name}')">
+                    Remove
+                </button>
+            </div>
+        `;
+    });
+}
+
+function removeFromWishlist(bookName) {
+    wishlist = wishlist.filter(book => book.name !== bookName);
+
+    localStorage.setItem("bookworldWishlist", JSON.stringify(wishlist));
+
+    displayWishlist();
+}
+
+displayWishlist();
 
